@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans KR", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    background-color: #040714;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Deep obsidian cosmic arcade backdrop */
+.arcade-backdrop {
+  background-color: #040714;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 75% 15%, rgba(34, 211, 238, 0.1) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(244, 114, 182, 0.09) 0%, transparent 65%),
+    linear-gradient(160deg, #040714 0%, #070c22 50%, #03050f 100%);
+}
+
+.arcade-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.arena-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* 3D card flip primitives */
+.card-perspective {
+  perspective: 1100px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-front {
+  transform: rotateY(180deg);
+}
+
+/* Matched settle animation */
+@keyframes matchPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.045);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-match-pop {
+  animation: matchPulse 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal celebration entrance & ambient ring */
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes celebrationOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celebrationBurst {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-orbit-slow {
+  animation: celebrationOrbit 14s linear infinite;
+}
+
+.animate-burst-ring {
+  animation: celebrationBurst 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: transform 0.15s ease;
+  }
+  .animate-match-pop,
+  .animate-modal-in,
+  .animate-orbit-slow,
+  .animate-burst-ring {
+    animation: none;
+  }
+}
